@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tubby's Tumblerz — Drink Your Fandom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0E16;
+    --ink-2:#171724;
+    --pink:#FF4D8D;
+    --yellow:#FFE14D;
+    --cyan:#3DD6FF;
+    --lime:#A6FF3D;
+    --orange:#FF7A2E;
+    --purple:#B44DFF;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--white);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--yellow);color:var(--ink);
+    overflow:hidden;white-space:nowrap;
+    padding:9px 0;border-bottom:3px solid var(--ink);
+  }
+  .marquee-track{display:inline-block;animation:scroll 22s linear infinite;}
+  .marquee span{
+    font-weight:700;font-size:.86rem;letter-spacing:.04em;
+    margin-right:34px;text-transform:uppercase;
+  }
+  .marquee span i{font-style:normal;color:var(--pink);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:2px solid #26263a;}
+  .nav{display:flex;align-items:center;gap:24px;height:68px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo Black';font-size:1.15rem;letter-spacing:.01em;}
+  .brand img{height:38px;width:38px;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4));}
+  .brand .z{color:var(--pink);}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-weight:500;font-size:.92rem;}
+  .nav-links a:hover{color:var(--yellow);}
+  .cart{
+    background:var(--pink);color:var(--ink);font-weight:700;
+    padding:9px 16px;border-radius:10px;border:2px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .cart:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:56px 0 90px;
+    background:
+      radial-gradient(900px 500px at 12% 0%, rgba(180,77,255,.16), transparent 60%),
+      radial-gradient(900px 500px at 95% 20%, rgba(61,214,255,.14), transparent 60%),
+      var(--ink);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+  .kicker{
+    display:inline-block;background:var(--lime);color:var(--ink);
+    font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 14px;border-radius:6px;transform:rotate(-2deg);
+    border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  }
+  .hero h1{
+    font-family:'Archivo Black';font-weight:400;
+    font-size:clamp(2.4rem,5.5vw,3.6rem);
+    line-height:1.02;letter-spacing:-.01em;margin:22px 0 18px;
+    text-transform:uppercase;
+  }
+  .hero h1 .pink{color:var(--pink);}
+  .hero h1 .cyan{color:var(--cyan);}
+  .hero h1 .yellow{color:var(--yellow);}
+  .hero p.lede{font-size:1.08rem;color:#c6c6d8;max-width:36ch;margin-bottom:26px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:1rem;padding:14px 22px;border-radius:12px;
+    border:2px solid var(--ink);transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-primary{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 var(--pink);}
+  .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink);}
+  .btn-ghost{background:transparent;color:var(--white);border:2px solid var(--white);}
+  .btn-ghost:hover{background:var(--white);color:var(--ink);}
+
+  /* collage */
+  .collage{position:relative;height:460px;}
+  .collage .tile{
+    position:absolute;border:4px solid var(--white);border-radius:14px;
+    overflow:hidden;box-shadow:8px 10px 0 rgba(0,0,0,.45);
+    background:#222;transition:transform .18s ease;
+  }
+  .collage .tile img{width:100%;height:100%;object-fit:cover;}
+  .collage .t1{width:46%;aspect-ratio:3/4;top:0;left:6%;transform:rotate(-7deg);z-index:3;}
+  .collage .t2{width:40%;aspect-ratio:3/4;top:14%;right:2%;transform:rotate(8deg);z-index:2;}
+  .collage .t3{width:34%;aspect-ratio:3/4;bottom:-4%;left:30%;transform:rotate(3deg);z-index:4;}
+  .collage .tile:hover{transform:rotate(0deg) scale(1.04);z-index:5;}
+  .burst{
+    position:absolute;top:-6%;right:6%;z-index:6;
+    width:104px;height:104px;border-radius:50%;
+    background:var(--orange);color:var(--ink);
+    display:grid;place-items:center;text-align:center;
+    font-family:'Luckiest Guy';font-size:1.05rem;line-height:1.05;
+    transform:rotate(10deg);border:3px solid var(--ink);
+    box-shadow:4px 5px 0 var(--ink);
+  }
+  .burst small{display:block;font-family:'Space Grotesk';font-weight:700;font-size:.6rem;letter-spacing:.06em;}
+
+  /* ---------- shop ---------- */
+  .shop{padding:70px 0 90px;}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px;gap:18px;flex-wrap:wrap;}
+  .sec-head h2{font-family:'Archivo Black';font-weight:400;font-size:clamp(1.9rem,4vw,3rem);text-transform:uppercase;letter-spacing:.01em;}
+  .sec-head h2 .pink{color:var(--pink);}
+  .sec-head .see{font-weight:700;color:var(--cyan);font-size:.95rem;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .pcard{
+    position:relative;background:var(--ink-2);border:3px solid var(--white);
+    border-radius:16px;overflow:hidden;
+    box-shadow:6px 7px 0 rgba(0,0,0,.5);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .pcard:hover{transform:translate(-2px,-3px) rotate(-1deg);box-shadow:9px 11px 0 rgba(0,0,0,.5);}
+  .pcard .img{aspect-ratio:4/5;overflow:hidden;}
+  .pcard .img img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease;}
+  .pcard:hover .img img{transform:scale(1.05);}
+  .pcard .badge{
+    position:absolute;top:12px;left:12px;z-index:2;
+    font-family:'Luckiest Guy';font-size:.85rem;letter-spacing:.02em;
+    padding:5px 12px;border-radius:999px;border:2px solid var(--ink);
+    transform:rotate(-4deg);box-shadow:2px 2px 0 var(--ink);
+  }
+  .badge.new{background:var(--lime);color:var(--ink);}
+  .badge.top{background:var(--pink);color:var(--ink);}
+  .pcard .meta{padding:14px 16px 16px;border-top:3px solid var(--white);}
+  .pcard .meta .name{font-family:'Archivo Black';font-size:1.05rem;letter-spacing:.01em;}
+  .pcard .meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+  .pcard .meta .price{font-weight:700;font-size:1.1rem;color:var(--yellow);}
+  .pcard .meta .add{
+    background:var(--cyan);color:var(--ink);border:2px solid var(--ink);
+    width:36px;height:36px;border-radius:10px;font-size:1.3rem;font-weight:700;cursor:pointer;
+    box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;
+  }
+  .pcard .meta .add:hover{background:var(--lime);}
+
+  /* ---------- fandom band ---------- */
+  .fandom{padding:56px 0;background:var(--purple);color:var(--ink);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);}
+  .fandom h2{font-family:'Archivo Black';font-weight:400;font-size:clamp(1.7rem,3.5vw,2.6rem);text-transform:uppercase;margin-bottom:22px;}
+  .tags{display:flex;flex-wrap:wrap;gap:12px;}
+  .tag{
+    font-weight:700;font-size:.92rem;padding:9px 18px;border-radius:999px;
+    border:2px solid var(--ink);background:var(--white);box-shadow:3px 3px 0 var(--ink);
+    transition:transform .12s ease;
+  }
+  .tag:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+  .tag.t1{background:var(--yellow);}
+  .tag.t2{background:var(--cyan);}
+  .tag.t3{background:var(--lime);}
+  .tag.t4{background:var(--pink);}
+  .tag.t5{background:var(--orange);}
+
+  /* ---------- footer ---------- */
+  footer{background:#0A0A10;border-top:3px solid var(--ink-2);padding:52px 0 34px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+  .foot-grid .brand{color:var(--white);}
+  .foot-grid p{color:#9a9ab0;font-size:.9rem;max-width:34ch;margin-top:12px;}
+  .foot-grid h4{font-family:'Archivo Black';font-weight:400;font-size:.95rem;margin-bottom:14px;}
+  .foot-grid ul{list-style:none;}
+  .foot-grid li{margin-bottom:9px;}
+  .foot-grid a{color:#9a9ab0;font-size:.9rem;}
+  .foot-grid a:hover{color:var(--yellow);}
+  .foot-bottom{border-top:1px solid #22223a;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#6e6e88;}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:60px;}
+    .collage{height:400px;}
+    .nav-links{display:none;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr;gap:28px;}
+  }
+  @media(max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .collage{height:340px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Free shipping over $50 <i>✦</i></span>
+    <span>New drops every week <i>✦</i></span>
+    <span>Handmade in the USA <i>✦</i></span>
+    <span>Custom requests open <i>✦</i></span>
+    <span>20oz · double-wall vacuum <i>✦</i></span>
+    <span>Free shipping over $50 <i>✦</i></span>
+    <span>New drops every week <i>✦</i></span>
+    <span>Handmade in the USA <i>✦</i></span>
+    <span>Custom requests open <i>✦</i></span>
+    <span>20oz · double-wall vacuum <i>✦</i></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="logo.png" alt="Tubby's Tumblerz">Tubby's Tumbler<span class="z">z</span></a>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#fandom">Fandoms</a>
+      <a href="#custom">Custom</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#" class="cart">Cart (0)</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Custom handcrafted · made in the USA</span>
+      <h1>Your <span class="pink">favorites</span>.<br>On your <span class="cyan">cup</span>.</h1>
+      <p class="lede">Your favorite characters, teams, and shows — if you love it, we'll put it on a cup. Hand-wrapped, sealed, and finished one at a time.</p>
+      <div class="cta-row">
+        <a href="#shop" class="btn btn-primary">Shop the drop</a>
+        <a href="#custom" class="btn btn-ghost">Request a custom</a>
+      </div>
+    </div>
+
+    <div class="collage">
+      <div class="tile t1"><img src="images/products/mandalorian.png" alt="Mandalorian tumbler"></div>
+      <div class="tile t2"><img src="images/products/pokemon-pikachu.png" alt="Pikachu tumbler"></div>
+      <div class="tile t3"><img src="images/products/minion.png" alt="Minion tumbler"></div>
+      <div class="burst">NEW!<small>toppers</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The <span class="pink">drop</span></h2>
+      <a href="#" class="see">See everything on Etsy &rarr;</a>
+    </div>
+    <div class="grid">
+      <div class="pcard">
+        <span class="badge new">NEW</span>
+        <div class="img"><img src="images/products/darth-vader.png" alt="Darth Vader tumbler"></div>
+        <div class="meta">
+          <div class="name">Darth Vader</div>
+          <div class="row"><span class="price">$18</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <span class="badge top">TOP</span>
+        <div class="img"><img src="images/products/pokemon-pikachu.png" alt="Pikachu tumbler"></div>
+        <div class="meta">
+          <div class="name">Pikachu</div>
+          <div class="row"><span class="price">$38</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="img"><img src="images/products/stay-puft-marshmallow-man.png" alt="Stay Puft tumbler"></div>
+        <div class="meta">
+          <div class="name">Stay Puft</div>
+          <div class="row"><span class="price">$38</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="img"><img src="images/products/grinch.png" alt="Grinch tumbler"></div>
+        <div class="meta">
+          <div class="name">Grinch</div>
+          <div class="row"><span class="price">$38</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="img"><img src="images/products/minion.png" alt="Minion tumbler"></div>
+        <div class="meta">
+          <div class="name">Minion</div>
+          <div class="row"><span class="price">$38</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="img"><img src="images/products/dallas-cowboys-qb.png" alt="Dallas Cowboys QB tumbler"></div>
+        <div class="meta">
+          <div class="name">Cowboys QB</div>
+          <div class="row"><span class="price">$38</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fandom" id="fandom">
+  <div class="wrap">
+    <h2>Pick your universe</h2>
+    <div class="tags">
+      <span class="tag t1">Sci-Fi</span>
+      <span class="tag t2">Anime</span>
+      <span class="tag t3">Sports</span>
+      <span class="tag t4">Cartoon</span>
+      <span class="tag t5">Holiday</span>
+      <span class="tag">Comedy</span>
+      <span class="tag">Horror</span>
+      <span class="tag">Retro</span>
+    </div>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand"><img src="logo.png" alt="Tubby's Tumblerz">Tubby's Tumbler<span class="z">z</span></a>
+        <p>Custom handcrafted tumblers for every fandom. Made one at a time in the USA.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">The drop</a></li>
+          <li><a href="#">Tumblers with toppers</a></li>
+          <li><a href="#custom">Custom requests</a></li>
+          <li><a href="#">Etsy shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">@tubbys_tumblerz</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping &amp; returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Tubby's Tumblerz. Handcrafted in the USA.</span>
+      <span>20oz · double-wall vacuum insulated · spill-resistant lid &amp; straw</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
