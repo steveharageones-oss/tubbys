@@ -31,13 +31,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     imageUrl = imgObj.url_570xN || imgObj.url_fullxfull || imgObj.url_170x135 || imageUrl;
                 }
 
-                const price = product.price ? (product.price.amount / product.price.divisor).toFixed(2) : '0.00';
-
                 productCard.innerHTML = `
                     <img src="${imageUrl}" alt="${product.title}" class="product-image"
                          onerror="this.onerror=null; this.src='https://placehold.co/300x300/90E0EF/005A9C?text=No+Image';">
                     <h3>${product.title.substring(0, 50)}...</h3>
-                    <p class="price">$${price}</p>
                     <a href="${product.url}" target="_blank" class="btn outline-btn">View on Etsy</a>
                 `;
                 if (productsContainer) productsContainer.appendChild(productCard);

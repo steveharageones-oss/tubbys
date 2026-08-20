@@ -32,8 +32,6 @@ function renderProducts(products) {
         card.innerHTML = `
             <img src="${p.image}" alt="${p.name}" class="product-image" loading="lazy" onerror="this.src='https://placehold.co/400x400?text=No+Image'">
             <h3>${p.name}</h3>
-            <p class="product-price">$${parseFloat(p.price).toFixed(2)}</p>
-            <p class="shipping-note">+ shipping</p>
         `;
         // Navigate to product detail page on click
         card.addEventListener('click', () => {
