@@ -24,16 +24,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 productCard.className = 'product-card';
                 
                 const imageArray = product.images || product.Images;
-                let imageUrl = 'https://placehold.co/300x300/90E0EF/005A9C?text=No+Image';
+                let imageUrl = null;
 
                 if (imageArray && imageArray.length > 0) {
                     const imgObj = imageArray[0];
-                    imageUrl = imgObj.url_570xN || imgObj.url_fullxfull || imgObj.url_170x135 || imageUrl;
+                    imageUrl = imgObj.url_570xN || imgObj.url_fullxfull || imgObj.url_170x135 || imgObj.url_300x300 || null;
                 }
+
+                // Skip listings with no image so the carousel never shows a broken thumbnail
+                if (!imageUrl) return;
 
                 productCard.innerHTML = `
                     <img src="${imageUrl}" alt="${product.title}" class="product-image"
-                         onerror="this.onerror=null; this.src='https://placehold.co/300x300/90E0EF/005A9C?text=No+Image';">
+                         onerror="this.closest('.product-card').remove()">
                     <a href="${product.url}" target="_blank" class="btn outline-btn">View on Etsy</a>
                 `;
                 if (productsContainer) productsContainer.appendChild(productCard);

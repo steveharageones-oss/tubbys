@@ -24,37 +24,48 @@ export default async function handler(req, res) {
         });
         const data = await response.json();
 
-        // Step 3: BRUTE FORCE IMAGES - sequential to avoid Etsy 429 rate limits on image endpoint
+        // Step 3: BRUTE FORCE IMAGES - sequential with delay + 429 retry to beat Etsy rate limits
         if (data.results) {
             for (const item of data.results) {
                 const hasImages = (item.images && Array.isArray(item.images) && item.images.length > 0)
                                || (item.Images && Array.isArray(item.Images) && item.Images.length > 0);
                 if (hasImages) continue;
 
-                try {
-                    const controller = new AbortController();
-                    const timeout = setTimeout(() => controller.abort(), 7000);
-                    const imgRes = await fetch(
-                        `https://openapi.etsy.com/v3/application/listings/${item.listing_id}/images`,
-                        { headers: { 'x-api-key': ETSY_API_KEY }, signal: controller.signal }
-                    );
-                    clearTimeout(timeout);
-                    if (!imgRes.ok) {
-                        console.error(`Image fetch HTTP ${imgRes.status} for listing ${item.listing_id}`);
-                        continue;
+                // Fetch images with one retry on 429 (rate limit) so throttled listings still get their image
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        const controller = new AbortController();
+                        const timeout = setTimeout(() => controller.abort(), 7000);
+                        const imgRes = await fetch(
+                            `https://openapi.etsy.com/v3/application/listings/${item.listing_id}/images`,
+                            { headers: { 'x-api-key': ETSY_API_KEY }, signal: controller.signal }
+                        );
+                        clearTimeout(timeout);
+
+                        if (imgRes.status === 429 && attempt === 0) {
+                            // rate limited - wait and retry once
+                            await new Promise(resolve => setTimeout(resolve, 1000));
+                            continue;
+                        }
+                        if (!imgRes.ok) {
+                            console.error(`Image fetch HTTP ${imgRes.status} for listing ${item.listing_id}`);
+                            break;
+                        }
+                        const imgData = await imgRes.json();
+                        if (imgData.results && imgData.results.length > 0) {
+                            item.images = imgData.results;
+                        } else {
+                            console.error(`No images returned for listing ${item.listing_id}`);
+                        }
+                        break;
+                    } catch (e) {
+                        console.error("Fallback image fetch failed for", item.listing_id, e.message);
+                        break;
                     }
-                    const imgData = await imgRes.json();
-                    if (imgData.results && imgData.results.length > 0) {
-                        item.images = imgData.results;
-                    } else {
-                        console.error(`No images returned for listing ${item.listing_id}`);
-                    }
-                } catch (e) {
-                    console.error("Fallback image fetch failed for", item.listing_id, e.message);
                 }
 
                 // Small delay between calls to stay under Etsy's rate limit
-                await new Promise(resolve => setTimeout(resolve, 300));
+                await new Promise(resolve => setTimeout(resolve, 400));
             }
         }
 
