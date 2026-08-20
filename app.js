@@ -34,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 productCard.innerHTML = `
                     <img src="${imageUrl}" alt="${product.title}" class="product-image"
                          onerror="this.onerror=null; this.src='https://placehold.co/300x300/90E0EF/005A9C?text=No+Image';">
-                    <h3>${product.title.substring(0, 50)}...</h3>
                     <a href="${product.url}" target="_blank" class="btn outline-btn">View on Etsy</a>
                 `;
                 if (productsContainer) productsContainer.appendChild(productCard);
