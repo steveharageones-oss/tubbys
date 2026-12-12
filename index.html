@@ -304,6 +304,42 @@
   .ps-text b{color:#fff;}
   .ps-go{background:var(--pink);color:var(--ink);font-weight:700;font-size:.85rem;
     padding:9px 16px;border-radius:999px;white-space:nowrap;}
+
+  /* ---------- build your custom ---------- */
+  .custom-section{padding:84px 0 76px;background:var(--ink-2);
+    border-top:2px solid var(--line);}
+  .custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .custom-tag{display:inline-block;background:var(--cyan);color:var(--ink);font-weight:700;
+    font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;
+    border-radius:6px;transform:rotate(-2deg);margin-bottom:16px;}
+  .custom-intro h2 .pink{color:var(--pink);}
+  .custom-intro p{color:var(--body);margin-top:14px;max-width:46ch;}
+  .custom-steps{list-style:none;margin-top:28px;display:grid;gap:15px;}
+  .custom-steps li{display:flex;gap:14px;align-items:flex-start;}
+  .custom-steps b{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-family:'Archivo Black',sans-serif;font-size:.85rem;color:var(--ink);background:var(--yellow);}
+  .custom-steps li:nth-child(2) b{background:var(--cyan);}
+  .custom-steps li:nth-child(3) b{background:var(--lime);}
+  .custom-steps strong{display:block;font-size:.98rem;color:#fff;}
+  .custom-steps span{color:var(--muted);font-size:.88rem;}
+  .custom-form{background:var(--ink);border:2px solid var(--line);border-radius:18px;padding:26px;
+    display:grid;gap:14px;}
+  .custom-form .field{display:grid;gap:6px;}
+  .custom-form label{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);}
+  .custom-form input,.custom-form select{width:100%;background:var(--ink-2);border:2px solid var(--line);
+    border-radius:10px;padding:12px 13px;color:#fff;font-family:inherit;font-size:.95rem;}
+  .custom-form select{cursor:pointer;}
+  .custom-form input[type=date]{color-scheme:dark;}
+  .custom-form input:focus,.custom-form select:focus{outline:2px solid var(--cyan);
+    border-color:transparent;}
+  .custom-form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .custom-form button{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);
+    border-radius:12px;padding:15px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:4px;}
+  .custom-form button:hover{filter:brightness(1.1);}
+  .form-note{font-size:.78rem;color:var(--muted);text-align:center;}
+  @media(max-width:900px){ .custom-grid{grid-template-columns:1fr;gap:34px;} }
+  @media(max-width:520px){ .custom-form .two{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -451,14 +487,67 @@
 
 <section class="custom-section" id="custom">
   <div class="wrap">
-    <div class="form-wrapper">
-      <h2>Request a custom</h2>
-      <p>Have an idea that isn't in the shop? Want a specific theme or character? Let's make it happen!</p>
-      <form action="https://formspree.io/f/mzdjqzgg" method="POST" class="request-form">
-        <input type="text" name="Name" placeholder="Your Name" required>
-        <input type="email" name="Email" placeholder="Your Email" required>
-        <textarea name="Idea" rows="6" placeholder="Tell me about your dream tumbler or topper! (Theme, colors, style, occasion...)" required></textarea>
-        <button type="submit">Send My Request</button>
+    <div class="custom-grid">
+      <div class="custom-intro">
+        <span class="custom-tag">Made to order</span>
+        <h2>Build your <span class="pink">custom</span></h2>
+        <p>Nothing on the shelf quite right? Tell us what you're after and we'll come back to you
+          with the design and a price. A character, a team, a city, an inside joke &mdash; it goes
+          on a cup.</p>
+        <ol class="custom-steps">
+          <li><b>1</b><div><strong>Send the idea</strong><span>What it is, which cup, colours, when you need it.</span></div></li>
+          <li><b>2</b><div><strong>We come back to you</strong><span>With the design and a price before you pay anything.</span></div></li>
+          <li><b>3</b><div><strong>We make it</strong><span>Hand-wrapped, sealed and shipped with a lid and straw.</span></div></li>
+        </ol>
+      </div>
+
+      <form class="custom-form" action="https://formspree.io/f/mzdjqzgg" method="POST">
+        <div class="field">
+          <label for="c-what">What's the idea?</label>
+          <input id="c-what" name="idea" type="text" required
+            placeholder="Seattle football, my daughter's birthday, a dragon…">
+        </div>
+
+        <div class="field">
+          <label for="c-cup">Which cup?</label>
+          <select id="c-cup" name="cup">
+            <option>20oz tumbler</option>
+            <option>20oz tumbler with topper</option>
+            <option>12oz kids sippy cup</option>
+            <option>Not sure yet &mdash; help me pick</option>
+          </select>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="c-qty">How many?</label>
+            <input id="c-qty" name="quantity" type="number" min="1" value="1">
+          </div>
+          <div class="field">
+            <label for="c-when">Need it by?</label>
+            <input id="c-when" name="needed_by" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-colours">Colours or a reference (optional)</label>
+          <input id="c-colours" name="colours" type="text"
+            placeholder="Team colours, or a link to a photo">
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" name="name" type="text" required>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" required>
+          </div>
+        </div>
+
+        <button type="submit">Send my request</button>
+        <p class="form-note">Your email is only used to reply about this request.</p>
       </form>
     </div>
   </div>
