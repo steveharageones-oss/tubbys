@@ -288,6 +288,22 @@
     .steps li{padding:24px 18px 20px;}
     .how{padding:60px 0 10px;}
   }
+
+  /* ---------- playoff strip ---------- */
+  .playoff-strip{display:block;position:relative;overflow:hidden;background:var(--ink-2);
+    border-top:2px solid var(--line);border-bottom:2px solid var(--line);
+    transition:filter .12s ease;}
+  .playoff-strip::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(166,255,61,.07) 0 2px,transparent 2px 54px);}
+  .playoff-strip:hover{filter:brightness(1.14);}
+  .ps-inner{position:relative;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding-top:16px;padding-bottom:16px;}
+  .ps-tag{background:var(--lime);color:var(--ink);font-weight:700;font-size:.72rem;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:6px;}
+  .ps-text{flex:1 1 260px;font-size:.95rem;color:var(--body);}
+  .ps-text b{color:#fff;}
+  .ps-go{background:var(--pink);color:var(--ink);font-weight:700;font-size:.85rem;
+    padding:9px 16px;border-radius:999px;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -310,6 +326,7 @@
     <a href="#" class="brand"><img src="logo.png" alt="Tubby's Tumblerz">Tubby's Tumbler<span class="z">z</span></a>
     <nav class="nav-links">
       <a href="#shop">Shop</a>
+    <a href="playoffs.html">Playoffs</a>
       <a href="#fandom">Fandoms</a>
       <a href="#custom">Custom</a>
       <a href="#about">About</a>
@@ -343,6 +360,14 @@
     </div>
   </div>
 </section>
+
+<a class="playoff-strip" href="playoffs.html">
+  <div class="wrap ps-inner">
+    <span class="ps-tag">Playoff season</span>
+    <span class="ps-text"><b>Football tumblers in your city's colours.</b> Hand-wrapped, made in 1&ndash;2 days.</span>
+    <span class="ps-go">Pick your city &rarr;</span>
+  </div>
+</a>
 
 <section class="specs" aria-label="What every tumbler is">
   <div class="wrap">
