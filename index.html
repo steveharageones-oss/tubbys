@@ -224,6 +224,24 @@
     .etsy-row .product-card{flex:0 0 78%;}
     .hero-facts{gap:14px;}
   }
+
+  /* ---------- sports band ---------- */
+  .sport-band{position:relative;overflow:hidden;padding:64px 0;
+    background:linear-gradient(180deg,#12352A 0%,#17452F 100%);color:var(--paper);}
+  .sport-band::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 84px);}
+  .sport-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:46px;
+    align-items:center;}
+  .sport-tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;
+    font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;
+    border-radius:6px;margin-bottom:16px;}
+  .sport-band h2{color:var(--paper);font-size:clamp(1.8rem,3.6vw,2.6rem);}
+  .sport-band p{margin-top:14px;color:#D6E2DA;max-width:44ch;font-size:1.02rem;}
+  .btn-light{background:var(--paper);color:var(--ink);margin-top:26px;}
+  .btn-light:hover{background:#F2B279;}
+  .sport-art img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;
+    box-shadow:0 22px 46px rgba(0,0,0,.34);}
+  @media(max-width:900px){ .sport-grid{grid-template-columns:1fr;gap:26px;} }
 </style>
 </head>
 <body>
@@ -247,7 +265,7 @@
     <nav class="nav">
       <a href="#shop">Shop</a>
       <a href="#occasions">Occasions</a>
-      <a href="playoffs.html">Sports</a>
+      <a href="sports.html">Sports</a>
       <a href="#custom">Custom</a>
       <a href="#about">About</a>
     </nav>
@@ -296,7 +314,7 @@
     </div>
 
     <div class="occ-grid">
-      <a class="occ" href="playoffs.html">
+      <a class="occ" href="sports.html">
         <img src="images/products/nfl-teams.png" alt="Sports tumblers">
         <span class="occ-label">Sports</span>
       </a>
@@ -320,6 +338,21 @@
         <img src="images/products/kool-aid.png" alt="Funny tumblers">
         <span class="occ-label">Funny</span>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="sport-band">
+  <div class="wrap sport-grid">
+    <div>
+      <span class="sport-tag">Football season</span>
+      <h2>Game day, on a cup.</h2>
+      <p>Your team's colours, hand-wrapped and sealed one at a time. Made in 1&ndash;2 days,
+        so it lands before the next kickoff.</p>
+      <a class="btn btn-light" href="sports.html">Pick your team</a>
+    </div>
+    <div class="sport-art">
+      <img src="images/products/nfl-teams.png" alt="Football tumblers in team colours">
     </div>
   </div>
 </section>
@@ -417,7 +450,7 @@
       </div>
       <div>
         <h4>Occasions</h4>
-        <a href="playoffs.html">Sports</a>
+        <a href="sports.html">Sports</a>
         <a href="category.html?c=holidays">Holidays</a>
         <a href="category.html?c=cartoons">Cartoons</a>
         <a href="category.html?c=movies">Movies &amp; TV</a>
